@@ -1,0 +1,11 @@
+# 원본(VS2008 x64) 대비 수정본(VS2022 x64 유니코드) ODL 차이
+ieframe.odl diff_lines=271 helpstring_or_helpfile=271
+mshtml.odl diff_lines=2 helpstring_or_helpfile=2
+msxml3.odl diff_lines=1130 helpstring_or_helpfile=1130
+msxml6.odl diff_lines=1056 helpstring_or_helpfile=1056
+scrrun.odl diff_lines=159 helpstring_or_helpfile=159
+shell32.odl diff_lines=433 helpstring_or_helpfile=433
+stdole2.odl diff_lines=6 helpstring_or_helpfile=6
+stdole32.odl diff_lines=6 helpstring_or_helpfile=6
+wbemdisp.odl diff_lines=331 helpstring_or_helpfile=331
+wshom.odl diff_lines=23 helpstring_or_helpfile=23

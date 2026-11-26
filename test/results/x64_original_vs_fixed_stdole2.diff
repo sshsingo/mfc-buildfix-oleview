@@ -1,0 +1,24 @@
+152c152
+<       helpstring("덎"),
+---
+>       helpstring("Font Object"),
+212c212
+<       helpstring("덎"),
+---
+>       helpstring("Picture Object"),
+298c298
+<       helpstring("졷?),
+---
+>       helpstring("Functions for Standard OLE Objects"),
+302c302
+<         [entry(0), helpstring("?"), helpcontext(0x00002775)] HRESULT _stdcall LoadPicture(
+---
+>         [entry(0), helpstring("Loads a picture from a file"), helpcontext(0x00002775)] HRESULT _stdcall LoadPicture(
+308c308
+<         [entry(1), helpstring("?"), helpcontext(0x00002775)] HRESULT _stdcall SavePicture(
+---
+>         [entry(1), helpstring("Saves a picture to a file"), helpcontext(0x00002775)] HRESULT _stdcall SavePicture(
+315c315
+<       helpstring("졷?)
+---
+>       helpstring("Event interface for the Font object")
