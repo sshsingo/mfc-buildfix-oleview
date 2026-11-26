@@ -1,0 +1,10 @@
+stdole2	%windir%\System32\stdole2.tlb
+stdole32	%windir%\System32\stdole32.tlb
+scrrun	%windir%\System32\scrrun.dll
+msxml3	%windir%\System32\msxml3.dll
+msxml6	%windir%\System32\msxml6.dll
+wshom	%windir%\System32\wshom.ocx
+wbemdisp	%windir%\System32\wbem\wbemdisp.tlb
+shell32	%windir%\System32\shell32.dll
+ieframe	%windir%\System32\ieframe.dll
+mshtml	%windir%\System32\mshtml.tlb
