@@ -474,7 +474,7 @@ void WINAPI ViewInterface( HWND hwnd, REFIID riid, IUnknown *punk )
 	pmal->Free( lpszOleIID ) ;
 	pmal->Release() ;
 
-	_stprintf_s(szKey, 128, _T("Interface\\%s"), lpszIID) ;
+	_stprintf_s(szKey, 128, _T("Interface\\%s"), (LPCTSTR)lpszIID) ;
 
 	LONG cb = sizeof(szValue);
 	if (::RegQueryValue(HKEY_CLASSES_ROOT, szKey, szInterface, &cb) != ERROR_SUCCESS)
@@ -482,7 +482,7 @@ void WINAPI ViewInterface( HWND hwnd, REFIID riid, IUnknown *punk )
 		_tcscpy_s( szInterface, 80, "<no name>" ) ;
 	}
 
-	_stprintf_s(szKey, 128, _T("Interface\\%s\\Ole2ViewIViewerCLSID"), lpszIID );
+	_stprintf_s(szKey, 128, _T("Interface\\%s\\Ole2ViewIViewerCLSID"), (LPCTSTR)lpszIID );
 
 	cb = sizeof(szValue) ;
 	if (::RegQueryValue(HKEY_CLASSES_ROOT, szKey, szValue, &cb) != ERROR_SUCCESS)

@@ -205,7 +205,7 @@ void CTypeLibTreeView::OnUpdate(CView* pSender, LPARAM lHint, CObject* pHint)
 		{
 			COLE2CT lpszDoc(bstrDoc);
 			CString str;
-			str.Format( _T("%s (%s)"), lpszName, lpszDoc);
+			str.Format( _T("%s (%s)"), (LPCTSTR)lpszName, (LPCTSTR)lpszDoc);
 			tvis.item.pszText = str.GetBuffer(0);
 			m_hTypeInfos = m_tree.InsertItem( &tvis ) ;
 			str.ReleaseBuffer(-1) ;

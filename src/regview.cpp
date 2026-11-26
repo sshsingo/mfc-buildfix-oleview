@@ -219,7 +219,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 	if (pDoc->m_fTypeLib)
 	{
 		// HKEY_CLASSES_ROOT\TypeLib
-		_stprintf_s( szBuf, MAX_VALLEN, _T("TypeLib\\%s"), lpszCLSID ) ;
+		_stprintf_s( szBuf, MAX_VALLEN, _T("TypeLib\\%s"), (LPCTSTR)lpszCLSID ) ;
 		if (RegOpenKey( HKEY_CLASSES_ROOT, szBuf, &hk) == ERROR_SUCCESS)
 		{
 			LONG cb ;
@@ -243,7 +243,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 	else if (pDoc->m_fInterface)
 	{
 		// HKEY_CLASSES_ROOT\Interface
-		_stprintf_s( szBuf, MAX_VALLEN, _T("Interface\\%s"), lpszCLSID ) ;
+		_stprintf_s( szBuf, MAX_VALLEN, _T("Interface\\%s"), (LPCTSTR)lpszCLSID ) ;
 		if (RegOpenKey( HKEY_CLASSES_ROOT, szBuf, &hk) == ERROR_SUCCESS)
 		{
 			LONG cb = sizeof(szBuf) ;
@@ -344,7 +344,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 		tvis.item.lParam = (LPARAM)new CRegEntry( "CLSID", szBuf) ;
 		HTREEITEM htreeCLSID = m_tree.InsertItem( &tvis ) ;
 
-		_stprintf_s(szKey, MAX_VALLEN, _T("CLSID\\%s"), lpszCLSID ) ;
+		_stprintf_s(szKey, MAX_VALLEN, _T("CLSID\\%s"), (LPCTSTR)lpszCLSID ) ;
 		if (RegOpenKey( HKEY_CLASSES_ROOT, szKey, &hk) == ERROR_SUCCESS)
 		{
 			TCHAR    szValue[MAX_VALLEN] ;
@@ -432,7 +432,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 				RegCloseKey( hkNext ) ;
 			}
 
-			_stprintf_s(szBuf, MAX_VALLEN, _T("FileType\\%s"), lpszCLSID ) ;
+			_stprintf_s(szBuf, MAX_VALLEN, _T("FileType\\%s"), (LPCTSTR)lpszCLSID ) ;
 			if (lpszCLSID && (RegOpenKey( HKEY_CLASSES_ROOT, szBuf, &hkNext) == ERROR_SUCCESS))
 			{
 				tvis.hParent = TVI_ROOT ;

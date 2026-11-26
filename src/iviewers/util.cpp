@@ -334,7 +334,7 @@ LPCTSTR AFXAPI _GetScodeRangeString(SCODE sc)
 		LPCTSTR lpszName;
 	};
 	#define MAKE_RANGE_ENTRY(scRange) \
-		{ scRange##_FIRST, scRange##_LAST, \
+		{ (SCODE)scRange##_FIRST, (SCODE)scRange##_LAST, \
 			_T(#scRange) _T("_FIRST...") _T(#scRange) _T("_LAST") }
 
 	static const RANGE_ENTRY scRangeTable[] =

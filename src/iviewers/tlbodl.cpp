@@ -447,7 +447,7 @@ HRESULT CTypeLibODLView::DeCompileTypeLib( IStream* pstm, ITypeLib* ptlb, UINT u
 			if (p != NULL && *p && *(p+1))
 				str.Format( _T("  helpfile(\"%s\"),"), p+1 ) ;
 			else
-				str.Format( _T("  helpfile(\"%s\"),"), lpszHelp ) ;
+				str.Format( _T("  helpfile(\"%s\"),"), (LPCTSTR)lpszHelp ) ;
 			WRITELINE( str ) ;
 			str.Format( _T("  helpcontext(%#08.8x)"), dwHelpID ) ;
 			WRITE1( str ) ;
@@ -637,7 +637,7 @@ HRESULT CTypeLibODLView::DeCompileTypedef( IStream* pstm, ITypeInfo* pti, UINT u
 				::SysFreeString(bstrDoc);
 				bstrDoc = NULL;
 
-				str.Format( _T("helpstring(\"%s\")"), lpszDoc );
+				str.Format( _T("helpstring(\"%s\")"), (LPCTSTR)lpszDoc );
 				WRITE( str ) ;
 				if (dwHelpID > 0)
 				{
@@ -834,7 +834,7 @@ HRESULT CTypeLibODLView::DeCompileModule( IStream* pstm, ITypeInfo* pti, UINT ui
 				COLE2CT lpszDoc(bstrDoc);
 				::SysFreeString(bstrDoc);
 				bstrDoc = NULL;
-				str.Format( _T("  helpstring(\"%s\")"), lpszDoc ) ;
+				str.Format( _T("  helpstring(\"%s\")"), (LPCTSTR)lpszDoc ) ;
 				WRITE1( str ) ;
 				if (dwHelpID > 0)
 				{
@@ -945,7 +945,7 @@ HRESULT CTypeLibODLView::DeCompileInterface( IStream* pstm, ITypeInfo* pti, UINT
 				COLE2CT lpszDoc(bstrDoc);
 				::SysFreeString(bstrDoc);
 				bstrDoc = NULL;
-				str.Format( _T("  helpstring(\"%s\")"), lpszDoc ) ;
+				str.Format( _T("  helpstring(\"%s\")"), (LPCTSTR)lpszDoc ) ;
 				WRITE1( str ) ;
 				if (dwHelpID > 0)
 				{
@@ -1134,7 +1134,7 @@ HRESULT CTypeLibODLView::DeCompileDispinterface( IStream* pstm, ITypeInfo* pti, 
 				COLE2CT lpszDoc(bstrDoc);
 				::SysFreeString(bstrDoc);
 				bstrDoc = NULL;
-				str.Format( _T("  helpstring(\"%s\")"), lpszDoc ) ;
+				str.Format( _T("  helpstring(\"%s\")"), (LPCTSTR)lpszDoc ) ;
 				WRITE1( str ) ;
 				if (dwHelpID > 0)
 				{
@@ -1271,7 +1271,7 @@ HRESULT CTypeLibODLView::DeCompileCoClass( IStream* pstm, ITypeInfo* pti, UINT u
 				COLE2CT lpszDoc(bstrDoc);
 				::SysFreeString(bstrDoc);
 				bstrDoc = NULL;
-				str.Format( _T("  helpstring(\"%s\")"), lpszDoc ) ;
+				str.Format( _T("  helpstring(\"%s\")"), (LPCTSTR)lpszDoc ) ;
 				WRITE1( str ) ;
 				if (dwHelpID > 0)
 				{
@@ -1617,7 +1617,7 @@ HRESULT CTypeLibODLView::DumpFunc( IStream* pstm, ITypeInfo* pti, TYPEATTR* patt
 				COLE2CT lpszDoc(bstrDoc);
 				::SysFreeString(bstrDoc);
 				bstrDoc = NULL;
-				str.Format( _T("helpstring(\"%s\")"), lpszDoc ) ;
+				str.Format( _T("helpstring(\"%s\")"), (LPCTSTR)lpszDoc ) ;
 				WRITE( str ) ;
 				if (dwHelpID > 0)
 				{
@@ -1914,7 +1914,7 @@ HRESULT CTypeLibODLView::DumpVar( IStream* pstm, ITypeInfo* pti, TYPEATTR* pattr
 				COLE2CT lpszDoc(bstrDoc);
 				::SysFreeString(bstrDoc);
 				bstrDoc = NULL;
-				str.Format( _T("helpstring(\"%s\")"), lpszDoc ) ;
+				str.Format( _T("helpstring(\"%s\")"), (LPCTSTR)lpszDoc ) ;
 				WRITE( str ) ;
 				if (dwHelpID > 0)
 				{
@@ -2083,7 +2083,7 @@ HRESULT CTypeLibODLView::DumpConst( IStream* pstm, ITypeInfo* pti, TYPEATTR* pat
 					COLE2CT lpszDoc(bstrDoc);
 					::SysFreeString(bstrDoc);
 					bstrDoc = NULL;
-					str.Format( _T("helpstring(\"%s\")"), lpszDoc ) ;
+					str.Format( _T("helpstring(\"%s\")"), (LPCTSTR)lpszDoc ) ;
 					WRITE( str ) ;
 					if (dwHelpID > 0)
 					{
