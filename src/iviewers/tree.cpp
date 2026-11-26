@@ -648,7 +648,7 @@ BOOL CTreeItem::ExpandVars( HTREEITEM hitem )
 			tvi.pszText = szBuf ;
 			m_pTree->GetItem(&tvi) ;
 			#pragma warning(suppress: 6054) // tvi.pszText will always be null terminated.
-			if (_stricmp(tvi.pszText, _T("Properties")) == 0)
+			if (_tcsicmp(tvi.pszText, _T("Properties")) == 0)
 				fProperties = TRUE ;
 		}
 

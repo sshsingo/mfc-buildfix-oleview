@@ -212,7 +212,7 @@ void CTypeLibTreeView::OnUpdate(CView* pSender, LPARAM lHint, CObject* pHint)
 		}
 		else
 		{
-			tvis.item.pszText = (LPTSTR)lpszName;
+			tvis.item.pszText = const_cast<LPTSTR>((LPCTSTR)lpszName);
 			m_hTypeInfos = m_tree.InsertItem( &tvis ) ;
 		}
 

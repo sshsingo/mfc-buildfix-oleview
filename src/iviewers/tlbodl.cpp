@@ -218,10 +218,11 @@ void CTypeLibODLView::OnUpdate(CView* pSender, LPARAM lHint, CObject* pHint)
 				AfxThrowOleException( hr ) ;
 
 			// Read into string
-			LPSTR lpszBuf = sText.GetBuffer(statstg.cbSize.LowPart+1);
-			if (FAILED(hr = pstm->Read( lpszBuf, statstg.cbSize.LowPart, NULL )))
+			UINT cch = statstg.cbSize.LowPart / sizeof(TCHAR);
+			LPTSTR lpszBuf = sText.GetBuffer(cch+1);
+			if (FAILED(hr = pstm->Read( lpszBuf, cch * sizeof(TCHAR), NULL )))
 				AfxThrowOleException( hr ) ;
-			lpszBuf[statstg.cbSize.LowPart] = '\0';
+			lpszBuf[cch] = _T('\0');
 			sText.ReleaseBuffer();
 			SetWindowText(sText);
 			pstm->Release() ;

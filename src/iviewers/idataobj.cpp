@@ -511,9 +511,9 @@ HRESULT CIDataObjectDlg::GotData( LPFORMATETC lpfetc, LPSTGMEDIUM lpstm )
 		#else
 			if (lpfetc->cfFormat == CF_TEXT)
 			{
-				UINT n = _mbstrlen( (LPCSTR)lpsz ) ;
-				TCHAR* sztemp = new TCHAR[n+1] ;
-				mbstowcs( sztemp, (LPSTR)lpsz, n ) ;
+				int n = ::MultiByteToWideChar( CP_ACP, 0, (LPCSTR)lpsz, -1, NULL, 0 ) ;
+				TCHAR* sztemp = new TCHAR[n+1]() ;
+				::MultiByteToWideChar( CP_ACP, 0, (LPCSTR)lpsz, -1, sztemp, n ) ;
 				WriteToOutput( sztemp ) ;
 				delete [] sztemp ;
 			}

@@ -479,7 +479,7 @@ void WINAPI ViewInterface( HWND hwnd, REFIID riid, IUnknown *punk )
 	LONG cb = sizeof(szValue);
 	if (::RegQueryValue(HKEY_CLASSES_ROOT, szKey, szInterface, &cb) != ERROR_SUCCESS)
 	{
-		_tcscpy_s( szInterface, 80, "<no name>" ) ;
+		_tcscpy_s( szInterface, 80, _T("<no name>") ) ;
 	}
 
 	_stprintf_s(szKey, 128, _T("Interface\\%s\\Ole2ViewIViewerCLSID"), (LPCTSTR)lpszIID );

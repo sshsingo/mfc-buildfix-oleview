@@ -96,7 +96,7 @@ BOOL CDropTargetView::OnDrop(COleDataObject* pDataObject,DROPEFFECT dropEffect, 
 	IDisplayInterface( theApp.m_pMainWnd->GetSafeHwnd(),
 					   pDO,
 					   (LPIID)&IID_IDataObject,
-					   (LPTSTR)(LPCSTR)"Drag and Drop data object" ) ;
+					   (LPTSTR)_T("Drag and Drop data object") ) ;
 	pDO->Release() ;
 */
 

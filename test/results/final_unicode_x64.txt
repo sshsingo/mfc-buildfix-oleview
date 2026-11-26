@@ -1,0 +1,10 @@
+stdole2 decompile=OK hr=00000000 bytes=12542 hash=996c464c
+stdole32 decompile=OK hr=00000000 bytes=12542 hash=996c464c
+scrrun decompile=OK hr=00000000 bytes=41982 hash=3d0db1ea
+msxml3 decompile=OK hr=00000000 bytes=282900 hash=2ed42ac4
+msxml6 decompile=OK hr=00000000 bytes=265648 hash=93fdcaa3
+wshom decompile=OK hr=00000000 bytes=55252 hash=6bb583b9
+wbemdisp decompile=OK hr=00000000 bytes=115185 hash=7a57e671
+shell32 decompile=OK hr=00000000 bytes=95068 hash=e1791d38
+ieframe decompile=OK hr=00000000 bytes=125302 hash=9003e036
+mshtml decompile=OK hr=00000000 bytes=5178772 hash=6c9c9aee

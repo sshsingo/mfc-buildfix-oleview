@@ -207,40 +207,40 @@ void CObjTreeView::OnInitialUpdate()
 	tvis.item.lParam = 0 ;
 	tvis.item.cChildren = 1 ;
 
-	tvis.item.pszText = "Objects" ;
+	tvis.item.pszText = _T("Objects") ;
 	tvis.item.iImage = BMINDEX(IDB_OBJECTFOLDER) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_OBJECTFOLDER) ;
 	m_hObjects = GetTreeCtrl().InsertItem( &tvis ) ;
 
 	tvis.hParent = m_hObjects ;
-	tvis.item.pszText = "OLE Document Objects" ;
+	tvis.item.pszText = _T("OLE Document Objects") ;
 	tvis.item.iImage = BMINDEX(IDB_OBJECT_INSERTABLE) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_OBJECT_INSERTABLE) ;
 	m_hInsertable = GetTreeCtrl().InsertItem( &tvis ) ;
 
-	tvis.item.pszText = "OLE Controls" ;
+	tvis.item.pszText = _T("OLE Controls") ;
 	tvis.item.iImage = BMINDEX(IDB_OBJECT_CONTROL) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_OBJECT_CONTROL) ;
 	m_hControls = GetTreeCtrl().InsertItem( &tvis ) ;
 
-	tvis.item.pszText = "Unclassified Objects" ;
+	tvis.item.pszText = _T("Unclassified Objects") ;
 	tvis.item.iImage = BMINDEX(IDB_OBJECT) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_OBJECT) ;
 	m_hUnclassified = GetTreeCtrl().InsertItem( &tvis ) ;
 
 #ifdef SHOW_CONTAINERS
-	tvis.item.pszText = "Containers" ;
+	tvis.item.pszText = _T("Containers") ;
 	tvis.item.iImage = BMINDEX(IDB_CONTAINER) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_CONTAINER) ;
 	m_hContainers = GetTreeCtrl().InsertItem( &tvis ) ;
 #endif
 
-	tvis.item.pszText = "OLE 1.0 Objects" ;
+	tvis.item.pszText = _T("OLE 1.0 Objects") ;
 	tvis.item.iImage = BMINDEX(IDB_OBJECT_INSERTABLE10) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_OBJECT_INSERTABLE10) ;
 	m_hOLE1 = GetTreeCtrl().InsertItem( &tvis ) ;
 
-	tvis.item.pszText = "Internal OLE Objects" ;
+	tvis.item.pszText = _T("Internal OLE Objects") ;
 	tvis.item.iImage = BMINDEX(IDB_QUESTION) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_QUESTION) ;
 	m_hInternal = GetTreeCtrl().InsertItem( &tvis ) ;
@@ -248,12 +248,12 @@ void CObjTreeView::OnInitialUpdate()
 	GetTreeCtrl().Expand( m_hObjects, TVE_EXPAND ) ;
 
 	tvis.hParent = TVI_ROOT ;
-	tvis.item.pszText = "Type Libraries" ;
+	tvis.item.pszText = _T("Type Libraries") ;
 	tvis.item.iImage = BMINDEX(IDB_TYPELIBFOLDER) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_TYPELIBFOLDER) ;
 	m_hTypeLibs = GetTreeCtrl().InsertItem( &tvis ) ;
 
-	tvis.item.pszText = "Interfaces" ;
+	tvis.item.pszText = _T("Interfaces") ;
 	tvis.item.iImage = BMINDEX(IDB_IFACEFOLDER) ;
 	tvis.item.iSelectedImage = BMINDEX(IDB_IFACEFOLDER) ;
 	m_hInterfaces = GetTreeCtrl().InsertItem( &tvis ) ;
@@ -606,20 +606,20 @@ void CObjTreeView::ExpandClassification( NM_TREEVIEW* pnmtv )
 					{
 					   // RegQueryValue may not return a null terminated string.
 					   szBuf[_MAX_PATH] = '\0';
-					   if ((0 == _stricmp( szBuf, _T("ole32.dll") )) ||
-							(0 == _stricmp( szBuf, _T("oleprx32.dll") )) ||
-							(0 == _stricmp( szBuf, _T("ole2pr32.dll") )) ||
-							(0 == _stricmp( szBuf, _T("olecnv32.dll") )) ||
-							(0 == _stricmp( szBuf, _T("oleaut32.dll") )))
+					   if ((0 == _tcsicmp( szBuf, _T("ole32.dll") )) ||
+							(0 == _tcsicmp( szBuf, _T("oleprx32.dll") )) ||
+							(0 == _tcsicmp( szBuf, _T("ole2pr32.dll") )) ||
+							(0 == _tcsicmp( szBuf, _T("olecnv32.dll") )) ||
+							(0 == _tcsicmp( szBuf, _T("oleaut32.dll") )))
 						{
 							lpOD->m_uiBitmap = BMINDEX(IDB_QUESTION32) ;
 						}
 					} // Query InprocServer
 					else if (RegQueryValue( hkClass, (LPTSTR)_T("InprocServer"), szBuf, &cb2 ) == ERROR_SUCCESS)
 					{
-						if ((0 == _stricmp( szBuf, _T("ole2prox.dll") )) ||
-							(0 == _stricmp( szBuf, _T("ole2.dll") )) ||
-							(0 == _stricmp( szBuf, _T("ole2disp.dll") )))
+						if ((0 == _tcsicmp( szBuf, _T("ole2prox.dll") )) ||
+							(0 == _tcsicmp( szBuf, _T("ole2.dll") )) ||
+							(0 == _tcsicmp( szBuf, _T("ole2disp.dll") )))
 						{
 							lpOD->m_uiBitmap = BMINDEX(IDB_QUESTION) ;
 						}
@@ -676,7 +676,7 @@ void CObjTreeView::ExpandClassification( NM_TREEVIEW* pnmtv )
 						// Is it an OLE 1.0 object?
 						//
 						cb = 64 ;
-						if (RegQueryValue( hkClass, (LPTSTR)"Ole1Class", szBuf, &cb ) == ERROR_SUCCESS)
+						if (RegQueryValue( hkClass, _T("Ole1Class"), szBuf, &cb ) == ERROR_SUCCESS)
 						{
 							if (fHasServer32)
 								lpOD->m_uiBitmap = BMINDEX( IDB_OBJECT_INSERTABLE1032 ) ;
@@ -775,8 +775,8 @@ lblInsertInList:
 				{
 					RegOpenKey( hkCLSID, szCLSID, &hkClass ) ;
 					cb = sizeof(szBuf) ;
-					if (RegQueryValue( hkClass, (LPTSTR)"ToolboxBitmap32", szBuf, &cb ) == ERROR_SUCCESS ||
-						RegQueryValue( hkClass, (LPTSTR)"ToolboxBitmap", szBuf, &cb ) == ERROR_SUCCESS)
+					if (RegQueryValue( hkClass, _T("ToolboxBitmap32"), szBuf, &cb ) == ERROR_SUCCESS ||
+						RegQueryValue( hkClass, _T("ToolboxBitmap"), szBuf, &cb ) == ERROR_SUCCESS)
 					{
 						TCHAR * nextTok;
 						TCHAR * pszBitmapModule = _tcstok_s(szBuf, _T(","), &nextTok);
@@ -789,7 +789,7 @@ lblInsertInList:
 							if (*pszBitmapModule == '"')
 							{
 								_tcscpy_s( pszBitmapModule, _MAX_PATH - (pszBitmapModule - szBuf), pszBitmapModule+1 ) ;
-								p = strrchr( pszBitmapModule, '"' ) ;
+								p = _tcsrchr( pszBitmapModule, '"' ) ;
 								if (p) *p = '\0' ;
 							}
 							nBitmapId = _ttoi(pszBitmapId);
@@ -869,10 +869,10 @@ void CObjTreeView::ExpandTypeLibs( NM_TREEVIEW* /* pnmtv */ )
 						lpOD->m_szProgID[0] = '\0' ;
 
 						lpOD->m_uiBitmap = BMINDEX(IDB_AUTOMATION) ;
-						lpOD->m_wMajorVer = (WORD)atoi( szVer ) ;
-						PTSTR p = strrchr( szVer, '.' ) ;
+						lpOD->m_wMajorVer = (WORD)_ttoi( szVer ) ;
+						PTSTR p = _tcsrchr( szVer, '.' ) ;
 						if (p)
-							lpOD->m_wMinorVer = (WORD)atoi( p+1 ) ;
+							lpOD->m_wMinorVer = (WORD)_ttoi( p+1 ) ;
 						else
 							lpOD->m_wMinorVer = 0 ;
 
@@ -1048,7 +1048,7 @@ void CObjTreeView::CallInterfaceViewer(CObjectData* pObjectData, HTREEITEM hItem
 				LPOLESTR lpStr;
 				StringFromCLSID(pObjectData->m_clsid, &lpStr);
 				_stprintf_s(szTemp, 256, _T("LoadRegTypeLib(%s, %u, %u, %lu, ...) failed."),
-						(LPSTR)COLE2CT(lpStr), pObjectData->m_wMajorVer, pObjectData->m_wMinorVer,
+						(LPCTSTR)COLE2CT(lpStr), pObjectData->m_wMajorVer, pObjectData->m_wMinorVer,
 						lcid);
 				CoTaskMemFree(lpStr);
 				ErrorMessage( szTemp, hr ) ;
@@ -1092,13 +1092,13 @@ void CObjTreeView::OnTreeDeleteItem(NMHDR* pNMHDR, LRESULT*)
 
 void CObjTreeView::OnObjectDelete()
 {
-	AfxMessageBox("Not implemented yet" ) ;
+	AfxMessageBox(_T("Not implemented yet") ) ;
 
 }
 
 void CObjTreeView::OnObjectVerify()
 {
-	AfxMessageBox("Not implemented yet" ) ;
+	AfxMessageBox(_T("Not implemented yet") ) ;
 
 }
 

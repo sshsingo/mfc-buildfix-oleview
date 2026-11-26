@@ -93,7 +93,7 @@ BOOL COle2ViewApp::InitInstance()
 //    {
 		CString str ;
 		CString str2 ;
-		HINSTANCE hinst = LoadLibrary( "iviewers.dll" ) ;
+		HINSTANCE hinst = LoadLibrary( _T("iviewers.dll") ) ;
 		if (hinst > (HINSTANCE)HINSTANCE_ERROR)
 		{
 			// Get DllRegisterServer function
@@ -210,7 +210,7 @@ void COle2ViewApp::LoadBitmaps( BOOL fFree )
 
 	if (0 == m_images.Create( IDB_IMAGELIST, 16, 100, RGBLTGREEN ))
 	{
-		AfxMessageBox("Could not load bitmaps" ) ;
+		AfxMessageBox(_T("Could not load bitmaps") ) ;
 	}
 #endif
 }

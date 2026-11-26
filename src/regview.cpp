@@ -188,8 +188,8 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 	m_tree.DeleteAllItems() ;
 	if (IsEqualCLSID( pDoc->m_clsidCur, CLSID_NULL ))
 	{
-		m_Name.SetWindowText("") ;
-		m_CLSID.SetWindowText("") ;
+		m_Name.SetWindowText(_T("")) ;
+		m_CLSID.SetWindowText(_T("")) ;
 		m_icon.SetIcon( theApp.LoadIcon( IDR_MAINFRAME ) ) ;
 		m_tree.SetRedraw(TRUE) ;
 		EndWaitCursor() ;
@@ -276,13 +276,13 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 			{
 				cb = sizeof(szBuf) ;
 				*szBuf = '\0' ;
-				RegQueryValue( HKEY_CLASSES_ROOT, (LPTSTR)"CLSID", szBuf, &cb) ;
+				RegQueryValue( HKEY_CLASSES_ROOT, _T("CLSID"), szBuf, &cb) ;
 				_stprintf_s(szKey, MAX_VALLEN, _T("%s = %s"), (LPCTSTR)_T("CLSID"), (LPCTSTR)szBuf ) ;
 				tvis.item.pszText = szKey ;
 				tvis.item.lParam = (LPARAM)new CRegEntry( "CLSID", szBuf ) ;
 				HTREEITEM htreeCLSID = m_tree.InsertItem( &tvis ) ;
 				HKEY hk2 ;
-				if (RegOpenKey( HKEY_CLASSES_ROOT, "CLSID", &hk2) == ERROR_SUCCESS)
+				if (RegOpenKey( HKEY_CLASSES_ROOT, _T("CLSID"), &hk2) == ERROR_SUCCESS)
 				{
 					cb = sizeof(szBuf) ;
 					if (RegQueryValue( hk, (LPTSTR)_T("ProxyStubClsid32"), szBuf, &cb) == ERROR_SUCCESS)
@@ -338,7 +338,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 	{
 		LONG cb = sizeof( szBuf );
 		*szBuf = '\0' ;
-		RegQueryValue( HKEY_CLASSES_ROOT, (LPTSTR)"CLSID", szBuf, &cb) ;
+		RegQueryValue( HKEY_CLASSES_ROOT, _T("CLSID"), szBuf, &cb) ;
 		_stprintf_s(szKey, MAX_VALLEN, _T("%s = %s"), (LPCTSTR)_T("CLSID"), (LPCTSTR)szBuf ) ;
 		tvis.item.pszText = szKey ;
 		tvis.item.lParam = (LPARAM)new CRegEntry( "CLSID", szBuf) ;
@@ -364,7 +364,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 				if (*szValue == '"')
 				{
 					_tcscpy_s( szValue, MAX_VALLEN, szValue+1 ) ;
-					p = strrchr( szValue, '"' ) ;
+					p = _tcsrchr( szValue, '"' ) ;
 					if (p) *p = '\0' ;
 				}
 				hicon = ExtractIcon( AfxGetInstanceHandle(), szValue, nIndex ) ;
@@ -420,7 +420,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 						if (*szBuf == '"')
 						{
 							_tcscpy_s( szBuf, MAX_VALLEN, szBuf+1 ) ;
-							p = strrchr( szBuf, '"' ) ;
+							p = _tcsrchr( szBuf, '"' ) ;
 							if (p) *p = '\0' ;
 						}
 
@@ -438,7 +438,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 				tvis.hParent = TVI_ROOT ;
 				*szBuf = '\0' ;
 				cb = sizeof(szBuf) ;
-				RegQueryValue( HKEY_CLASSES_ROOT, (LPTSTR)"FileType", szBuf, &cb) ;
+				RegQueryValue( HKEY_CLASSES_ROOT, _T("FileType"), szBuf, &cb) ;
 				_stprintf_s(szKey, MAX_VALLEN, _T("%s = %s"), (LPCTSTR)_T("FileType"), (LPCTSTR)szBuf ) ;
 				tvis.item.pszText = szKey ;
 				tvis.item.lParam = (LPARAM)new CRegEntry( "FileType", szBuf) ;
@@ -458,7 +458,7 @@ void CRegistryView::OnUpdate(CView* /* pSender */, LPARAM lHint, CObject* /*pHin
 					tvis.hParent = TVI_ROOT ;
 					*szBuf = '\0' ;
 					cb = sizeof(szBuf) ;
-					RegQueryValue( HKEY_CLASSES_ROOT, (LPTSTR)"TypeLib", szBuf, &cb) ;
+					RegQueryValue( HKEY_CLASSES_ROOT, _T("TypeLib"), szBuf, &cb) ;
 
 					_stprintf_s(szKey, MAX_VALLEN, _T("%s = %s"), (LPCTSTR)_T("TypeLib"), (LPCTSTR)szBuf ) ;
 					tvis.item.pszText = szKey ;
@@ -547,7 +547,7 @@ HICON GetIconFromReg( HKEY hk, LPTSTR szKey )
 		if (*szValue == '"')
 		{
 			_tcscpy_s( szValue, MAX_VALLEN, szValue+1 ) ;
-			p = strrchr( szValue, '"' ) ;
+			p = _tcsrchr( szValue, '"' ) ;
 			if (p) *p = '\0' ;
 		}
 
